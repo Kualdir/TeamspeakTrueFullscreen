@@ -1,0 +1,70 @@
+/*
+ * True Fullscreen - Minimal (apiVersion 1)
+ * Everything from "Clean", plus every overlay element is hidden in
+ * fullscreen: bottom bar (name / viewers / volume), close button, call bar.
+ * Leave fullscreen with Esc or by double-clicking, as the buttons are gone.
+ */
+
+/* ---- same as clean-fullscreen.css ---- */
+.video-stream.is-fullscreen,
+.video-stream.is-fullscreen.show-outline {
+  border: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+}
+.video-stream.is-fullscreen::after,
+.video-stream.is-fullscreen.show-outline::after {
+  border: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  content: none !important;
+  display: none !important;
+}
+.video-stream.is-fullscreen .screen-overlay__video-border {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+.screenshare-fullscreen-host.is-active,
+.video-stream.is-fullscreen {
+  background: #000 !important;
+}
+.video-stream.is-fullscreen > .video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+/* ---- overlays ---- */
+.video-stream.is-fullscreen .screen-overlay__hero-actions,
+.video-stream.is-fullscreen .screen-overlay__bottom,
+.video-stream.is-fullscreen .screen-overlay.is-fullscreen > .screen-overlay__bottom,
+.screen-host-indicators.is-fullscreen,
+.screen-fullscreen-callbar {
+  display: none !important;
+}
+
+/* Hide the cursor while idle over the video */
+.video-stream.is-fullscreen .screen-overlay.hovering:not(.not-idling) {
+  cursor: none;
+}
+
+/* Streamer name + channel: header of the (popped-out) stream window, and
+ * any header left over in the main window while a stream is fullscreen. */
+.popup.is-fullscreen-presented > .tsv-header,
+.popup.is-fullscreen-presented .popup-header,
+.popup.is-fullscreen-presented .popup-title,
+.tsv-window.is-fullscreen-presented .tsv-header {
+  display: none !important;
+}
+
+/* Always-visible streamer name / badge in the corner of the video */
+.video-stream.is-fullscreen .always-visible-overlay,
+.always-visible-overlay.is-fullscreen {
+  display: none !important;
+}

@@ -1,0 +1,75 @@
+/*
+ * True Fullscreen - Clean (apiVersion 1)
+ * Removes the accent border and the top fade in fullscreen screenshare.
+ * Overlay controls (bottom bar, close button) still appear on mouse movement.
+ * Only affects the fullscreen stream (.video-stream.is-fullscreen); the normal
+ * grid / thumbnail view keeps its borders. Selectors deliberately ignore the
+ * Vue "data-v-xxxx" attributes, which change between client builds.
+ */
+
+/* Accent border drawn by the :after pseudo-element */
+.video-stream.is-fullscreen,
+.video-stream.is-fullscreen.show-outline {
+  border: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+}
+.video-stream.is-fullscreen::after,
+.video-stream.is-fullscreen.show-outline::after {
+  border: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  content: none !important;
+  display: none !important;
+}
+
+/* Border element inside the overlay */
+.video-stream.is-fullscreen .screen-overlay__video-border {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Gradient behind the top-right close button */
+.video-stream.is-fullscreen .screen-overlay__hero-actions,
+.video-stream.is-fullscreen .tsv-top-fade-bg {
+  background: none !important;
+}
+
+/* Video fills the whole screen, no letterbox background tint */
+.screenshare-fullscreen-host.is-active {
+  background: #000 !important;
+}
+.video-stream.is-fullscreen {
+  background: #000 !important;
+}
+.video-stream.is-fullscreen > .video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+/* Host indicators (pin / issue icons) next to the stream */
+.screen-host-indicators.is-fullscreen {
+  display: none !important;
+}
+
+/* Streamer name + channel: header of the (popped-out) stream window, and
+ * any header left over in the main window while a stream is fullscreen. */
+.popup.is-fullscreen-presented > .tsv-header,
+.popup.is-fullscreen-presented .popup-header,
+.popup.is-fullscreen-presented .popup-title,
+.tsv-window.is-fullscreen-presented .tsv-header {
+  display: none !important;
+}
+
+/* Always-visible streamer name / badge in the corner of the video */
+.video-stream.is-fullscreen .always-visible-overlay,
+.always-visible-overlay.is-fullscreen {
+  display: none !important;
+}
